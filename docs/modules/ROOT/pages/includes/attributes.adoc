@@ -1,4 +1,4 @@
-:project-version: 1.0.0-SNAPSHOT
+:project-version: 1.0.0
 :quarkus-version: 3.40.2.1
 :inference4j-version: 0.16.0
 :onnxruntime-version: 1.32.0

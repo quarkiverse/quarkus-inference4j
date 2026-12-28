@@ -1,4 +1,4 @@
-:project-version: ${project.version}
+:project-version: ${release.current-version}
 :quarkus-version: ${quarkus.version}
 :inference4j-version: ${inference4j.version}
 :onnxruntime-version: ${onnxruntime.version}
