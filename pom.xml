@@ -10,7 +10,7 @@
 
     <groupId>io.quarkiverse.inference4j</groupId>
     <artifactId>quarkus-inference4j-parent</artifactId>
-    <version>1.0.0</version>
+    <version>999-SNAPSHOT</version>
     <packaging>pom</packaging>
 
     <name>Quarkus Inference4j - Parent</name>
@@ -29,7 +29,7 @@
         <url>https://github.com/quarkiverse/quarkus-inference4j</url>
         <connection>scm:git:git@github.com:quarkiverse/quarkus-inference4j.git</connection>
         <developerConnection>scm:git:git@github.com:quarkiverse/quarkus-inference4j.git</developerConnection>
-        <tag>1.0.0</tag>
+        <tag>HEAD</tag>
     </scm>
 
     <properties>

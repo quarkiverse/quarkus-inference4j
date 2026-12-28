@@ -5,7 +5,7 @@
     <parent>
         <groupId>io.quarkiverse.inference4j</groupId>
         <artifactId>quarkus-inference4j-genai-parent</artifactId>
-        <version>1.0.0</version>
+        <version>999-SNAPSHOT</version>
     </parent>
 
     <artifactId>quarkus-inference4j-genai</artifactId>
