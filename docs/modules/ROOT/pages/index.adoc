@@ -102,6 +102,7 @@ public class SentimentResource {
 * `named-entity-recognizer` (`NamedEntityRecognizer`)
 * `prompt-injection-detector` (`PromptInjectionDetector`)
 * `zero-shot-entity-recognizer` (`ZeroShotEntityRecognizer` — `pii` or `small` preset)
+* `decision-model` (`DecisionModel` — GLiClass v4 Edge)
 
 === Audio
 

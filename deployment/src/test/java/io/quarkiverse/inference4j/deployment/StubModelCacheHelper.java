@@ -61,6 +61,40 @@ final class StubModelCacheHelper {
             SPECIAL_TOKEN.formatted(2, "</s>"),
             SPECIAL_TOKEN.formatted(3, "<unk>"));
 
+    static final String DECISION_TOKENIZER = """
+            {
+              "version": "1.0",
+              "added_tokens": [%s, %s, %s, %s, %s, %s, %s, %s],
+              "normalizer": {"type": "NFC"},
+              "pre_tokenizer": {"type": "Metaspace", "replacement": "\u2581", "prepend_scheme": "always", "split": true},
+              "post_processor": {
+                "type": "TemplateProcessing",
+                "single": [{"SpecialToken": {"id": "[CLS]", "type_id": 0}}, {"Sequence": {"id": "A", "type_id": 0}},
+                           {"SpecialToken": {"id": "[SEP]", "type_id": 0}}],
+                "pair": [{"SpecialToken": {"id": "[CLS]", "type_id": 0}}, {"Sequence": {"id": "A", "type_id": 0}},
+                         {"SpecialToken": {"id": "[SEP]", "type_id": 0}}, {"Sequence": {"id": "B", "type_id": 1}},
+                         {"SpecialToken": {"id": "[SEP]", "type_id": 1}}],
+                "special_tokens": {
+                  "[CLS]": {"id": "[CLS]", "ids": [1], "tokens": ["[CLS]"]},
+                  "[SEP]": {"id": "[SEP]", "ids": [2], "tokens": ["[SEP]"]}
+                }
+              },
+              "model": {"type": "Unigram", "unk_id": 3, "byte_fallback": false, "vocab": [
+                ["[PAD]", 0.0], ["[CLS]", 0.0], ["[SEP]", 0.0], ["[UNK]", 0.0], ["[MASK]", 0.0],
+                ["<unused_5>", -100.0], ["<unused_6>", -100.0], ["<unused_7>", -100.0],
+                ["\u2581a", -1.0], ["\u2581b", -1.0], ["\u2581c", -1.0], ["\u2581d", -1.0],
+                ["\u2581e", -1.0], ["\u2581f", -1.0]]}
+            }
+            """.formatted(
+            SPECIAL_TOKEN.formatted(0, "[PAD]"),
+            SPECIAL_TOKEN.formatted(1, "[CLS]"),
+            SPECIAL_TOKEN.formatted(2, "[SEP]"),
+            SPECIAL_TOKEN.formatted(3, "[UNK]"),
+            SPECIAL_TOKEN.formatted(4, "[MASK]"),
+            SPECIAL_TOKEN.formatted(5, "<<LABEL>>"),
+            SPECIAL_TOKEN.formatted(6, "<<SEP>>"),
+            SPECIAL_TOKEN.formatted(7, "<<EXAMPLE>>"));
+
     private static final String KITTEN_CONFIG = """
             {
               "model_type": "kitten-tts-2",
@@ -134,6 +168,16 @@ final class StubModelCacheHelper {
             Path dir = prepareRepoDir(cacheDir, modelId);
             copyStub("/reranker-stub.onnx", dir.resolve("model.onnx"));
             Files.writeString(dir.resolve("tokenizer.json"), BGE_TOKENIZER, StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    static void seedDecisionModel(Path cacheDir, String modelId) {
+        try {
+            Path dir = prepareRepoDir(cacheDir, modelId);
+            copyStub("/decision-stub.onnx", dir.resolve("model.onnx"));
+            Files.writeString(dir.resolve("tokenizer.json"), DECISION_TOKENIZER, StandardCharsets.UTF_8);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }

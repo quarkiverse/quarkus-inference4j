@@ -29,6 +29,8 @@ import jakarta.ws.rs.core.MediaType;
 
 import io.github.inference4j.audio.SpeechRecognizer;
 import io.github.inference4j.audio.VoiceActivityDetector;
+import io.github.inference4j.nlp.ChoiceQuestion;
+import io.github.inference4j.nlp.DecisionModel;
 import io.github.inference4j.nlp.SearchReranker;
 
 @Path("/it")
@@ -37,6 +39,9 @@ public class NlpAudioResource {
 
     @Inject
     SearchReranker reranker;
+
+    @Inject
+    DecisionModel decisionModel;
 
     @Inject
     VoiceActivityDetector vad;
@@ -48,6 +53,12 @@ public class NlpAudioResource {
     @Path("/rerank")
     public String rerank() {
         return Float.toString(reranker.score("a b", "c d"));
+    }
+
+    @GET
+    @Path("/decide")
+    public String decide() {
+        return decisionModel.decide("a b", ChoiceQuestion.of("a", "b", "f")).choice();
     }
 
     @GET

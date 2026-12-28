@@ -119,6 +119,11 @@ public interface Inference4jBuildTimeConfig {
          * Zero-shot named entity recognition task ({@code ZeroShotEntityRecognizer}).
          */
         TaskToggle zeroShotEntityRecognizer();
+
+        /**
+         * Structured zero-shot decision task ({@code DecisionModel}).
+         */
+        TaskToggle decisionModel();
     }
 
     interface AudioBuildConfig {

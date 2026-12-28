@@ -46,6 +46,7 @@ quarkus.inference4j.nlp.named-entity-recognizer.enabled=true
 quarkus.inference4j.nlp.prompt-injection-detector.enabled=true
 quarkus.inference4j.nlp.zero-shot-entity-recognizer.enabled=true
 quarkus.inference4j.nlp.zero-shot-entity-recognizer.preset=pii
+quarkus.inference4j.nlp.decision-model.enabled=true
 
 # Audio
 quarkus.inference4j.audio.speech-recognizer.enabled=true

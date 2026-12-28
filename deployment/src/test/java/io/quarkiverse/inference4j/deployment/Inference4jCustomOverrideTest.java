@@ -19,6 +19,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Produces;
@@ -28,6 +29,11 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import io.github.inference4j.model.ModelSource;
+import io.github.inference4j.nlp.ChoiceAnswer;
+import io.github.inference4j.nlp.ChoiceQuestion;
+import io.github.inference4j.nlp.DecisionModel;
+import io.github.inference4j.nlp.DecisionRequest;
+import io.github.inference4j.nlp.Decisions;
 import io.github.inference4j.nlp.TextClassification;
 import io.github.inference4j.nlp.TextClassifier;
 import io.quarkus.test.QuarkusUnitTest;
@@ -37,10 +43,14 @@ class Inference4jCustomOverrideTest {
     @RegisterExtension
     static final QuarkusUnitTest TEST = new QuarkusUnitTest()
             .withApplicationRoot(jar -> jar.addClass(CustomBeans.class))
-            .overrideConfigKey("quarkus.inference4j.nlp.text-classifier.enabled", "true");
+            .overrideConfigKey("quarkus.inference4j.nlp.text-classifier.enabled", "true")
+            .overrideConfigKey("quarkus.inference4j.nlp.decision-model.enabled", "true");
 
     @Inject
     TextClassifier textClassifier;
+
+    @Inject
+    DecisionModel decisionModel;
 
     @Inject
     ModelSource modelSource;
@@ -49,6 +59,9 @@ class Inference4jCustomOverrideTest {
     void userBeansOverrideDefaultSyntheticBeans() {
         assertThat(textClassifier.classify("great"))
                 .containsExactly(new TextClassification("CUSTOM", 0, 1.0f));
+        assertThat(decisionModel.decide(DecisionRequest.of("x", "q",
+                ChoiceQuestion.of("?", "a", "b"))).choice("q").choice())
+                .isEqualTo("CUSTOM");
         assertThat(modelSource.resolve("any/model")).isEqualTo(Path.of("/custom/models/any/model"));
     }
 
@@ -66,6 +79,20 @@ class Inference4jCustomOverrideTest {
                 @Override
                 public List<TextClassification> classify(String text, int topK) {
                     return classify(text);
+                }
+
+                @Override
+                public void close() {
+                }
+            };
+        }
+
+        @Produces
+        DecisionModel customDecisionModel() {
+            return new DecisionModel() {
+                @Override
+                public Decisions decide(DecisionRequest request) {
+                    return new Decisions(Map.of("q", new ChoiceAnswer("CUSTOM", 1.0f, Map.of("CUSTOM", 1.0f))));
                 }
 
                 @Override

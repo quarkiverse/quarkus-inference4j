@@ -41,6 +41,11 @@ class NlpAudioTest {
             throw new AssertionError("Unexpected reranker score: " + parsed + " (expected " + expected + ")");
         }
 
+        when().get("/it/decide")
+                .then()
+                .statusCode(200)
+                .body(equalTo("f"));
+
         when().get("/it/vad")
                 .then()
                 .statusCode(200)
@@ -55,11 +60,11 @@ class NlpAudioTest {
                 .then()
                 .statusCode(200)
                 .body("status", equalTo("UP"))
-                .body("checks.find { it.name == 'inference4j' }.data.tasks", equalTo(3));
+                .body("checks.find { it.name == 'inference4j' }.data.tasks", equalTo(4));
 
         when().get("/q/inference4j/api/cache")
                 .then()
                 .statusCode(200)
-                .body("models", is(greaterThanOrEqualTo(3)));
+                .body("models", is(greaterThanOrEqualTo(4)));
     }
 }

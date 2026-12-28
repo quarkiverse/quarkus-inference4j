@@ -280,6 +280,48 @@ endif::add-copy-button-to-env-var[]
 |boolean
 |
 
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-nlp-decision-model-enabled]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-decision-model-enabled[`+++quarkus.inference4j.nlp.decision-model.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.decision-model.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Register a CDI bean for this task when `true`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_DECISION_MODEL_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_DECISION_MODEL_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++false+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-nlp-decision-model-warmup]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-decision-model-warmup[`+++quarkus.inference4j.nlp.decision-model.warmup+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.decision-model.warmup+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Override global `quarkus.inference4j.warmup` for this task.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_DECISION_MODEL_WARMUP+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_DECISION_MODEL_WARMUP+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|
+
 a|icon:lock[title=Fixed at build time] [[quarkus-inference4j_quarkus-inference4j-audio-speech-recognizer-enabled]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-audio-speech-recognizer-enabled[`+++quarkus.inference4j.audio.speech-recognizer.enabled+++`]##
 ifdef::add-copy-button-to-config-props[]
 config_property_copy_button:+++quarkus.inference4j.audio.speech-recognizer.enabled+++[]
@@ -1076,6 +1118,69 @@ Environment variable: `+++QUARKUS_INFERENCE4J_NLP_ZERO_SHOT_ENTITY_RECOGNIZER_ST
 endif::add-copy-button-to-env-var[]
 --
 |int
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-nlp-decision-model-model-id]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-decision-model-model-id[`+++quarkus.inference4j.nlp.decision-model.model-id+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.decision-model.model-id+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Optional override for the default decision model repository ID (`inference4j/gliclass-v4-edge`).
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_DECISION_MODEL_MODEL_ID+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_DECISION_MODEL_MODEL_ID+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-nlp-decision-model-max-length]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-decision-model-max-length[`+++quarkus.inference4j.nlp.decision-model.max-length+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.decision-model.max-length+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Maximum token sequence length (defaults to `2048`).
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_DECISION_MODEL_MAX_LENGTH+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_DECISION_MODEL_MAX_LENGTH+++`
+endif::add-copy-button-to-env-var[]
+--
+|int
+|
+
+a| [[quarkus-inference4j_quarkus-inference4j-nlp-decision-model-yes-no-threshold]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-nlp-decision-model-yes-no-threshold[`+++quarkus.inference4j.nlp.decision-model.yes-no-threshold+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.inference4j.nlp.decision-model.yes-no-threshold+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Probability threshold in `++[++0, 1++]++` for `YesNoAnswer.value()` (defaults to `0.5`).
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_INFERENCE4J_NLP_DECISION_MODEL_YES_NO_THRESHOLD+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_INFERENCE4J_NLP_DECISION_MODEL_YES_NO_THRESHOLD+++`
+endif::add-copy-button-to-env-var[]
+--
+|float
 |
 
 a| [[quarkus-inference4j_quarkus-inference4j-audio-speech-recognizer-model-id]] [.property-path]##link:#quarkus-inference4j_quarkus-inference4j-audio-speech-recognizer-model-id[`+++quarkus.inference4j.audio.speech-recognizer.model-id+++`]##

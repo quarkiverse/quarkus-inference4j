@@ -33,7 +33,9 @@ import io.github.inference4j.model.ModelSource;
 import io.github.inference4j.nlp.BertNerRecognizer;
 import io.github.inference4j.nlp.BgeSearchReranker;
 import io.github.inference4j.nlp.DebertaPromptInjectionDetector;
+import io.github.inference4j.nlp.DecisionModel;
 import io.github.inference4j.nlp.DistilBertTextClassifier;
+import io.github.inference4j.nlp.GliclassDecisionModel;
 import io.github.inference4j.nlp.GlinerEntityRecognizer;
 import io.github.inference4j.nlp.MiniLMSearchReranker;
 import io.github.inference4j.nlp.NamedEntityRecognizer;
@@ -46,6 +48,7 @@ import io.github.inference4j.nlp.ZeroShotEntityRecognizer;
 import io.github.inference4j.phonemizer.EnglishPhonemizer;
 import io.github.inference4j.phonemizer.Phonemizer;
 import io.quarkiverse.inference4j.runtime.config.Inference4jRuntimeConfig;
+import io.quarkiverse.inference4j.runtime.config.Inference4jRuntimeConfig.DecisionModelConfig;
 import io.quarkiverse.inference4j.runtime.config.Inference4jRuntimeConfig.PromptInjectionConfig;
 import io.quarkiverse.inference4j.runtime.config.Inference4jRuntimeConfig.SearchRerankerConfig;
 import io.quarkiverse.inference4j.runtime.config.Inference4jRuntimeConfig.SpeechSynthesizerConfig;
@@ -194,6 +197,19 @@ public class Inference4jRecorder {
             cfg.threshold().ifPresent(builder::threshold);
             cfg.multiLabel().ifPresent(builder::multiLabel);
             cfg.stride().ifPresent(builder::stride);
+            return builder.build();
+        };
+    }
+
+    public Function<SyntheticCreationalContext<DecisionModel>, DecisionModel> decisionModelCreator() {
+        return ctx -> {
+            ModelSource source = ctx.getInjectedReference(ModelSource.class);
+            DecisionModelConfig cfg = runtimeConfig.getValue().nlp().decisionModel();
+            GliclassDecisionModel.Builder builder = GliclassDecisionModel.builder()
+                    .modelSource(source);
+            cfg.modelId().filter(s -> !s.isBlank()).ifPresent(builder::modelId);
+            cfg.maxLength().ifPresent(builder::maxLength);
+            cfg.yesNoThreshold().ifPresent(builder::yesNoThreshold);
             return builder.build();
         };
     }
