@@ -40,7 +40,7 @@
     <properties>
         <quarkus.version>3.40.2.1</quarkus.version>
         <quarkus-langchain4j.version>1.15.1</quarkus-langchain4j.version>
-        <inference4j.version>0.15.1-SNAPSHOT</inference4j.version>
+        <inference4j.version>0.16.0</inference4j.version>
         <onnxruntime.version>1.32.0</onnxruntime.version>
         <assertj.version>3.27.3</assertj.version>
         <maven.compiler.release>17</maven.compiler.release>

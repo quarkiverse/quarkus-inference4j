@@ -8,12 +8,13 @@ Run local ONNX ML models directly inside Quarkus applications using https://gith
 [WARNING]
 .Incubating extension
 ====
-`quarkus-inference4j` is hosted in Quarkiverse at https://github.com/quarkiverse/quarkus-inference4j[quarkiverse/quarkus-inference4j] and awaiting the `inference4j` 0.16.0 release on Maven Central for its first Quarkiverse release. Until then, pre-release `inference4j` snapshots are available via https://jitpack.io/#inference4j/inference4j[JitPack] for standalone use, while `quarkus-inference4j` resolves `io.github.inference4j:*:{inference4j-version}` and requires publishing `inference4j` to `~/.m2` and running `mvn install -DskipTests` in this repository.
+`quarkus-inference4j` is hosted in Quarkiverse at https://github.com/quarkiverse/quarkus-inference4j[quarkiverse/quarkus-inference4j] and is awaiting its first Quarkiverse release. It resolves `io.github.inference4j:*:{inference4j-version}` directly from Maven Central; until the first Quarkiverse release lands, run `mvn install -DskipTests` in this repository to use it locally.
 ====
 
 == Requirements
 
 * **Quarkus** {quarkus-version} (3.40 LTS stream)
+* **inference4j** {inference4j-version}
 * **Java** 17 or later
 * **ONNX Runtime** {onnxruntime-version} (pinned by `quarkus-inference4j-bom`)
 
@@ -128,15 +129,10 @@ Optional integrations activate automatically when the corresponding Quarkus exte
 * **Model cache dashboard (`quarkus-vertx-http`):** Disabled and read-only by default. Enable with `quarkus.inference4j.dashboard.enabled=true` to serve the management dashboard and JSON API at `/q/inference4j` (configurable via `quarkus.inference4j.dashboard.path`). Set `quarkus.inference4j.dashboard.read-only=false` to allow updates, evictions, and pruning.
 * **Dev UI:** In `quarkus dev`, a card links to the model cache management UI.
 
-== Building Locally (Pre-Release)
-
-While `inference4j` 0.16.0 and Quarkiverse onboarding are in progress:
+== Building Locally
 
 [source,bash]
 ----
-# Publish inference4j snapshot locally from a sibling checkout
-../inference4j/gradlew -p ../inference4j publishToMavenLocal -Pversion=0.15.1-SNAPSHOT
-
 # Build and install quarkus-inference4j (runs JVM tests and validates formatting without rewriting files)
 mvn install -Dno-format
 ----

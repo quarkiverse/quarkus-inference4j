@@ -161,9 +161,6 @@ Native builds fail fast when any `quarkus.inference4j.genai.*` task is enabled. 
 Targets Quarkus 3.40 LTS and Java 17+.
 
 ```bash
-# Publish inference4j snapshot locally while building against post-0.15.0 main:
-../inference4j/gradlew -p ../inference4j publishToMavenLocal -Pversion=0.15.1-SNAPSHOT
-
 # Build, verify formatting, and run tests:
 mvn verify -Dno-format
 ```
