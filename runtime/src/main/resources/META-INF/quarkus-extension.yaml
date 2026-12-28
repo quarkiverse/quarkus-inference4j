@@ -1,6 +1,7 @@
 name: Inference4j
 description: Run local ONNX ML models (NLP, audio, vision) in Quarkus via inference4j
 metadata:
+  guide: https://docs.quarkiverse.io/quarkus-inference4j/dev/index.html
   keywords:
     - inference4j
     - onnx

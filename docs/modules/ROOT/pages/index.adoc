@@ -8,7 +8,7 @@ Run local ONNX ML models directly inside Quarkus applications using https://gith
 [WARNING]
 .Incubating extension
 ====
-`quarkus-inference4j` is currently staged at https://github.com/inference4j/quarkus-inference4j[inference4j/quarkus-inference4j] while awaiting the `inference4j` 0.16.0 release and acceptance into Quarkiverse. Until then, the artifacts are not yet published on Maven Central: pre-release `inference4j` snapshots are available via https://jitpack.io/#inference4j/inference4j[JitPack] for standalone use, while `quarkus-inference4j` resolves `io.github.inference4j:*:{inference4j-version}` and requires publishing `inference4j` to `~/.m2` and running `mvn install -DskipTests` in this repository.
+`quarkus-inference4j` is hosted in Quarkiverse at https://github.com/quarkiverse/quarkus-inference4j[quarkiverse/quarkus-inference4j] and awaiting the `inference4j` 0.16.0 release on Maven Central for its first Quarkiverse release. Until then, pre-release `inference4j` snapshots are available via https://jitpack.io/#inference4j/inference4j[JitPack] for standalone use, while `quarkus-inference4j` resolves `io.github.inference4j:*:{inference4j-version}` and requires publishing `inference4j` to `~/.m2` and running `mvn install -DskipTests` in this repository.
 ====
 
 == Requirements

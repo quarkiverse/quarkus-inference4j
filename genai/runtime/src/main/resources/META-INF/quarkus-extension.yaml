@@ -1,6 +1,7 @@
 name: Inference4j GenAI
 description: Run local generative ONNX models (LLMs, VLMs, Whisper) in Quarkus JVM mode via inference4j-genai
 metadata:
+  guide: https://docs.quarkiverse.io/quarkus-inference4j/dev/genai.html
   keywords:
     - ai
     - llm
