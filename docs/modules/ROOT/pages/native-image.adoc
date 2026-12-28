@@ -9,7 +9,7 @@ include::./includes/attributes.adoc[]
 |===
 |Domain |Native support |Runtime requirements
 
-|NLP (`text-classifier`, `text-embedder`, `search-reranker`, `named-entity-recognizer`, `prompt-injection-detector`, `zero-shot-entity-recognizer`)
+|NLP (`text-classifier`, `text-embedder`, `search-reranker`, `named-entity-recognizer`, `prompt-injection-detector`, `zero-shot-entity-recognizer`, `decision-model`)
 |Out of the box
 |`quay.io/quarkus/ubi9-quarkus-micro-image:2.0` (no `quarkus-awt` required)
 

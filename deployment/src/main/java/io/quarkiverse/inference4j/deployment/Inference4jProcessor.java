@@ -35,6 +35,7 @@ import io.github.inference4j.metrics.RouterMetrics;
 import io.github.inference4j.model.HuggingFaceModelSource;
 import io.github.inference4j.model.ModelCache;
 import io.github.inference4j.model.ModelSource;
+import io.github.inference4j.nlp.DecisionModel;
 import io.github.inference4j.nlp.NamedEntityRecognizer;
 import io.github.inference4j.nlp.PromptInjectionDetector;
 import io.github.inference4j.nlp.SearchReranker;
@@ -181,6 +182,10 @@ public class Inference4jProcessor {
         registerIfEnabled(beans, nlp.zeroShotEntityRecognizer(), globalWarmup,
                 ZeroShotEntityRecognizer.class, recorder::zeroShotEntityRecognizerCreator,
                 ZeroShotEntityRecognizer.class, AutoCloseable.class);
+
+        registerIfEnabled(beans, nlp.decisionModel(), globalWarmup,
+                DecisionModel.class, recorder::decisionModelCreator,
+                DecisionModel.class, InferenceTask.class, AutoCloseable.class);
     }
 
     @BuildStep

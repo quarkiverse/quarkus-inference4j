@@ -114,6 +114,11 @@ public interface Inference4jRuntimeConfig {
          * Zero-shot named entity recognizer configuration.
          */
         ZeroShotNerConfig zeroShotEntityRecognizer();
+
+        /**
+         * Structured zero-shot decision model configuration.
+         */
+        DecisionModelConfig decisionModel();
     }
 
     interface SearchRerankerConfig {
@@ -200,6 +205,24 @@ public interface Inference4jRuntimeConfig {
     enum GlinerPreset {
         PII,
         SMALL
+    }
+
+    interface DecisionModelConfig {
+
+        /**
+         * Optional override for the default decision model repository ID ({@code inference4j/gliclass-v4-edge}).
+         */
+        Optional<String> modelId();
+
+        /**
+         * Maximum token sequence length (defaults to {@code 2048}).
+         */
+        Optional<Integer> maxLength();
+
+        /**
+         * Probability threshold in {@code [0, 1]} for {@code YesNoAnswer.value()} (defaults to {@code 0.5}).
+         */
+        Optional<Float> yesNoThreshold();
     }
 
     interface AudioRuntimeConfig {

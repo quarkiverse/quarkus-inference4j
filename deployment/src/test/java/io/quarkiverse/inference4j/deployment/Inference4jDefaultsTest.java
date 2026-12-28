@@ -30,6 +30,7 @@ import io.github.inference4j.dashboard.ModelCacheService;
 import io.github.inference4j.model.HuggingFaceModelSource;
 import io.github.inference4j.model.ModelCache;
 import io.github.inference4j.model.ModelSource;
+import io.github.inference4j.nlp.DecisionModel;
 import io.github.inference4j.nlp.NamedEntityRecognizer;
 import io.github.inference4j.nlp.PromptInjectionDetector;
 import io.github.inference4j.nlp.SearchReranker;
@@ -76,6 +77,7 @@ class Inference4jDefaultsTest {
         assertThat(Arc.container().instance(NamedEntityRecognizer.class).isAvailable()).isFalse();
         assertThat(Arc.container().instance(PromptInjectionDetector.class).isAvailable()).isFalse();
         assertThat(Arc.container().instance(ZeroShotEntityRecognizer.class).isAvailable()).isFalse();
+        assertThat(Arc.container().instance(DecisionModel.class).isAvailable()).isFalse();
         assertThat(Arc.container().instance(SpeechRecognizer.class).isAvailable()).isFalse();
         assertThat(Arc.container().instance(VoiceActivityDetector.class).isAvailable()).isFalse();
         assertThat(Arc.container().instance(SpeechSynthesizer.class).isAvailable()).isFalse();

@@ -60,7 +60,8 @@ class Inference4jHealthTest {
             .overrideConfigKey("quarkus.inference4j.cache-dir", CACHE_DIR.toString())
             .overrideConfigKey("quarkus.inference4j.offline", "true")
             .overrideConfigKey("quarkus.inference4j.nlp.text-classifier.enabled", "true")
-            .overrideConfigKey("quarkus.inference4j.nlp.prompt-injection-detector.enabled", "true");
+            .overrideConfigKey("quarkus.inference4j.nlp.prompt-injection-detector.enabled", "true")
+            .overrideConfigKey("quarkus.inference4j.nlp.decision-model.enabled", "true");
 
     @Test
     void readinessReportsTasksAndCacheMetadataWithoutInitializingLazyBeans() {
@@ -70,7 +71,7 @@ class Inference4jHealthTest {
                 .body("status", equalTo("UP"))
                 .body("checks.name", hasItem("inference4j"))
                 .body("checks.find { it.name == 'inference4j' }.status", equalTo("UP"))
-                .body("checks.find { it.name == 'inference4j' }.data.tasks", equalTo(2))
+                .body("checks.find { it.name == 'inference4j' }.data.tasks", equalTo(3))
                 .body("checks.find { it.name == 'inference4j' }.data.cachedModels", equalTo(1))
                 .body("checks.find { it.name == 'inference4j' }.data.staleModels", equalTo(0))
                 .body("checks.find { it.name == 'inference4j' }.data.updatesAvailable", equalTo(0));

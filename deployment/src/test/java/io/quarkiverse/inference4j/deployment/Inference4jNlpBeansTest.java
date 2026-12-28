@@ -27,11 +27,14 @@ import jakarta.inject.Inject;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
+import io.github.inference4j.nlp.ChoiceQuestion;
+import io.github.inference4j.nlp.DecisionModel;
 import io.github.inference4j.nlp.NamedEntityRecognizer;
 import io.github.inference4j.nlp.PromptInjectionDetector;
 import io.github.inference4j.nlp.SearchReranker;
 import io.github.inference4j.nlp.TextClassifier;
 import io.github.inference4j.nlp.TextEmbedder;
+import io.github.inference4j.nlp.YesNoQuestion;
 import io.github.inference4j.nlp.ZeroShotEntityRecognizer;
 import io.quarkus.test.QuarkusUnitTest;
 
@@ -41,6 +44,7 @@ class Inference4jNlpBeansTest {
 
     static {
         StubModelCacheHelper.seedBgeReranker(CACHE_DIR, "inference4j/bge-reranker-v2-m3");
+        StubModelCacheHelper.seedDecisionModel(CACHE_DIR, "inference4j/gliclass-v4-edge");
         StubModelCacheHelper.seedInvalidModel(CACHE_DIR, "inference4j/deberta-v3-base-prompt-injection-v2",
                 "tokenizer.json", "config.json");
         StubModelCacheHelper.seedInvalidModel(CACHE_DIR, "inference4j/gliner-pii-base-v1.0",
@@ -58,7 +62,8 @@ class Inference4jNlpBeansTest {
     static final QuarkusUnitTest TEST = new QuarkusUnitTest()
             .withApplicationRoot(jar -> jar
                     .addClass(StubModelCacheHelper.class)
-                    .addAsResource("reranker-stub.onnx"))
+                    .addAsResource("reranker-stub.onnx")
+                    .addAsResource("decision-stub.onnx"))
             .overrideConfigKey("quarkus.inference4j.cache-dir", CACHE_DIR.toString())
             .overrideConfigKey("quarkus.inference4j.offline", "true")
             .overrideConfigKey("quarkus.inference4j.nlp.text-classifier.enabled", "true")
@@ -67,7 +72,8 @@ class Inference4jNlpBeansTest {
             .overrideConfigKey("quarkus.inference4j.nlp.search-reranker.model", "bge")
             .overrideConfigKey("quarkus.inference4j.nlp.named-entity-recognizer.enabled", "true")
             .overrideConfigKey("quarkus.inference4j.nlp.prompt-injection-detector.enabled", "true")
-            .overrideConfigKey("quarkus.inference4j.nlp.zero-shot-entity-recognizer.enabled", "true");
+            .overrideConfigKey("quarkus.inference4j.nlp.zero-shot-entity-recognizer.enabled", "true")
+            .overrideConfigKey("quarkus.inference4j.nlp.decision-model.enabled", "true");
 
     @Inject
     TextClassifier textClassifier;
@@ -87,6 +93,9 @@ class Inference4jNlpBeansTest {
     @Inject
     ZeroShotEntityRecognizer zeroShotEntityRecognizer;
 
+    @Inject
+    DecisionModel decisionModel;
+
     @Test
     void allNlpBeansResolveWithoutAmbiguityAndAreLazy() {
         assertThat(textClassifier).isNotNull();
@@ -95,6 +104,7 @@ class Inference4jNlpBeansTest {
         assertThat(namedEntityRecognizer).isNotNull();
         assertThat(promptInjectionDetector).isNotNull();
         assertThat(zeroShotEntityRecognizer).isNotNull();
+        assertThat(decisionModel).isNotNull();
     }
 
     @Test
@@ -120,5 +130,11 @@ class Inference4jNlpBeansTest {
 
         assertThatThrownBy(() -> zeroShotEntityRecognizer.recognize("Alice", List.of("person")))
                 .hasStackTraceContaining("stub-pii-repo");
+    }
+
+    @Test
+    void decisionModelDecidesThroughCdiProxy() {
+        assertThat(decisionModel.decide("a b", ChoiceQuestion.of("a", "b", "f")).choice()).isEqualTo("f");
+        assertThat(decisionModel.decide("c", YesNoQuestion.of("b", "f", "a")).value()).isTrue();
     }
 }
