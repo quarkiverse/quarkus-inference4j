@@ -22,3 +22,6 @@ buildNumber.properties
 
 # OS
 .DS_Store
+
+# Unused per-config-root duplicates emitted by quarkus-config-doc-maven-plugin
+docs/modules/ROOT/pages/includes/*_quarkus.inference4j.adoc
