@@ -10,7 +10,7 @@ Quarkus extension for [inference4j](https://github.com/inference4j/inference4j) 
         <dependency>
             <groupId>io.quarkiverse.inference4j</groupId>
             <artifactId>quarkus-inference4j-bom</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <version>1.0.0</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
